@@ -14,6 +14,8 @@ body {
     background: #fff7fa;
 }
 
+/* HEADER */
+
 header {
     background: #ffc6d9;
     padding: 20px 7%;
@@ -37,15 +39,20 @@ nav a:hover {
     color: white;
 }
 
+/* HERO SECTION */
+
 .hero {
-    min-height: 430px;
+    min-height: 440px;
     background: linear-gradient(120deg, #ffe1eb, #fff0d9);
     display: flex;
     align-items: center;
     justify-content: space-around;
-    position: relative;
+    padding: 40px 7%;
     overflow: hidden;
-    padding: 50px 7%;
+}
+
+.hero-text {
+    width: 50%;
 }
 
 .hero-text h2 {
@@ -56,58 +63,182 @@ nav a:hover {
 
 .hero-text p {
     font-size: 20px;
-    margin-bottom: 25px;
-}
-
-.hero-image img {
-    width: 300px;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 50%;
-    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
 }
 
 .btn {
     display: inline-block;
     background: #e75480;
     color: white;
-    padding: 13px 25px;
+    padding: 14px 28px;
     text-decoration: none;
-    border-radius: 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
-.floating {
+.btn:hover {
+    background: #a83261;
+    transform: scale(1.1);
+}
+
+/* BABY PLAYING AREA */
+
+.play-area {
+    position: relative;
+    width: 340px;
+    height: 115px;
+    margin-top: 20px;
+    background: #ffeaf1;
+    border-bottom: 5px solid #f7a8c4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.playing-baby {
     position: absolute;
-    font-size: 35px;
-    animation: float 3s ease-in-out infinite;
+    bottom: 5px;
+    left: 5px;
+    font-size: 45px;
+    animation: babyCrawl 4s ease-in-out infinite alternate;
 }
 
-.heart {
-    top: 20%;
-    left: 45%;
+.playing-teddy {
+    position: absolute;
+    bottom: 5px;
+    right: 25px;
+    font-size: 42px;
+    animation: teddyJump 1s ease-in-out infinite alternate;
 }
 
-.star {
-    bottom: 15%;
-    left: 10%;
-    animation-delay: 1s;
+.playing-ball {
+    position: absolute;
+    bottom: 8px;
+    left: 115px;
+    font-size: 25px;
+    animation: ballMove 3s linear infinite;
 }
 
-.teddy {
-    top: 10%;
-    right: 8%;
-    animation-delay: 1.5s;
+.playing-blocks {
+    position: absolute;
+    bottom: 5px;
+    left: 190px;
+    font-size: 28px;
+    animation: blockMove 2s ease-in-out infinite alternate;
 }
 
-@keyframes float {
+.playing-heart {
+    position: absolute;
+    top: 5px;
+    left: 140px;
+    font-size: 22px;
+    animation: heartMove 1.5s ease-in-out infinite;
+}
+
+.play-text {
+    color: #d7477a;
+    font-size: 15px !important;
+    margin-top: 10px;
+    animation: textGlow 2s infinite alternate;
+}
+
+/* BABY CRAWLING */
+
+@keyframes babyCrawl {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+
+    50% {
+        transform: translateX(90px) translateY(-12px);
+    }
+
+    100% {
+        transform: translateX(180px) translateY(0);
+    }
+}
+
+/* TEDDY JUMPING */
+
+@keyframes teddyJump {
+    from {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    to {
+        transform: translateY(-18px) rotate(10deg);
+    }
+}
+
+/* BALL ROLLING */
+
+@keyframes ballMove {
+    0% {
+        transform: translateX(0) rotate(0);
+    }
+
+    100% {
+        transform: translateX(75px) rotate(360deg);
+    }
+}
+
+/* BLOCKS */
+
+@keyframes blockMove {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+/* HEART FLOATING */
+
+@keyframes heartMove {
+    0%, 100% {
+        transform: translateY(5px);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-15px);
+        opacity: 1;
+    }
+}
+
+@keyframes textGlow {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* HERO IMAGE */
+
+.hero-image img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    animation: imageFloat 3s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
-        transform: translateY(-25px);
+        transform: translateY(-15px);
     }
 }
 
+/* PRODUCTS */
 
 .products {
     padding: 55px 7%;
@@ -129,10 +260,10 @@ nav a:hover {
 .card {
     background: white;
     padding: 15px;
-    border-radius: 15px;
+    border-radius: 18px;
     box-shadow: 0 4px 15px #eacbd5;
-    transition: transform 0.4s, box-shadow 0.4s;
-    animation: appear 1s ease both;
+    transition: 0.4s;
+    animation: cardAppear 1s ease both;
 }
 
 .card:hover {
@@ -145,6 +276,11 @@ nav a:hover {
     height: 190px;
     object-fit: cover;
     border-radius: 12px;
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
 }
 
 .card h3 {
@@ -160,7 +296,7 @@ nav a:hover {
     background: #e75480;
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 10px 22px;
     border-radius: 20px;
     cursor: pointer;
 }
@@ -169,16 +305,19 @@ nav a:hover {
     background: #a83261;
 }
 
-@keyframes appear {
+@keyframes cardAppear {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
+
+/* FOOTER */
 
 footer {
     background: #ffc6d9;
@@ -188,7 +327,10 @@ footer {
     line-height: 2;
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 768px) {
+
     header {
         flex-direction: column;
         gap: 15px;
@@ -200,12 +342,22 @@ footer {
 
     .hero {
         flex-direction: column;
-        gap: 30px;
         text-align: center;
+        gap: 30px;
+    }
+
+    .hero-text {
+        width: 100%;
     }
 
     .hero-text h2 {
         font-size: 28px;
+    }
+
+    .play-area {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
     }
 
     .product-container {
@@ -214,7 +366,13 @@ footer {
 }
 
 @media (max-width: 450px) {
+
     .product-container {
         grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        width: 230px;
+        height: 230px;
     }
 }
