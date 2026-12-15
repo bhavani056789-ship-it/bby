@@ -137,7 +137,26 @@ nav a {
         height: 160px;
     }
 }
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
 
+.product img {
+    animation: float 3s ease-in-out infinite;
+}
+
+.product img:hover {
+    transform: scale(1.1);
+    transition: 0.5s;
+}
 
 .product h3 {
     margin: 12px;
