@@ -70,7 +70,6 @@ nav a {
     transform: translateY(-7px);
 }
 
-
 .product-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -93,6 +92,29 @@ nav a {
     object-fit: cover;
     border-radius: 15px;
 }
+
+.product h3 {
+    font-size: 20px;
+    margin: 15px 0 8px;
+}
+
+.product p {
+    font-size: 18px;
+    color: #e75480;
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product img {
+        height: 160px;
+    }
+}
+
 
 .product h3 {
     font-size: 20px;
