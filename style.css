@@ -18,29 +18,41 @@ body {
 
 header {
     background: #ffc6d9;
-    padding: 20px 7%;
+    padding: 20px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 header h1 {
     color: #a83261;
 }
-    text-decoration: none;
+
+header h1 i {
+    color: #e75480;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
 nav a {
     text-decoration: none;
     color: #702443;
-    margin-left: 25px;
+    margin-left: 10px;
     font-weight: bold;
     transition: 0.3s;
 }
 
 nav a i {
     color: #d94b80;
-    font-size: 18px;
-    margin-right: 6px;
+    font-size: 17px;
+    margin-right: 5px;
     transition: 0.3s;
 }
 
@@ -52,15 +64,16 @@ nav a:hover i {
     color: white;
     transform: scale(1.3);
 }
-/* HERO SECTION */
+
+/* HERO */
 
 .hero {
-    min-height: 440px;
+    min-height: 470px;
     background: linear-gradient(120deg, #ffe1eb, #fff0d9);
     display: flex;
-    align-items: center;
     justify-content: space-around;
-    padding: 40px 7%;
+    align-items: center;
+    padding: 45px 7%;
     overflow: hidden;
 }
 
@@ -76,18 +89,17 @@ nav a:hover i {
 
 .hero-text p {
     font-size: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .btn {
     display: inline-block;
     background: #e75480;
     color: white;
-    padding: 14px 28px;
-    text-decoration: none;
+    padding: 14px 25px;
     border-radius: 30px;
-    font-weight: bold;
-    transition: 0.3s;
+    text-decoration: none;
+    transition: 0.4s;
 }
 
 .btn:hover {
@@ -95,20 +107,20 @@ nav a:hover i {
     transform: scale(1.1);
 }
 
-/* BABY PLAYING AREA */
+/* BABY PLAYING */
 
 .play-area {
     position: relative;
     width: 340px;
     height: 115px;
-    margin-top: 20px;
+    margin-top: 25px;
     background: #ffeaf1;
     border-bottom: 5px solid #f7a8c4;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.playing-baby {
+.baby {
     position: absolute;
     bottom: 5px;
     left: 5px;
@@ -116,50 +128,48 @@ nav a:hover i {
     animation: babyCrawl 4s ease-in-out infinite alternate;
 }
 
-.playing-teddy {
+.teddy {
     position: absolute;
     bottom: 5px;
     right: 25px;
-    font-size: 42px;
-    animation: teddyJump 1s ease-in-out infinite alternate;
+    font-size: 40px;
+    animation: teddyJump 1s infinite alternate;
 }
 
-.playing-ball {
+.ball {
     position: absolute;
-    bottom: 8px;
-    left: 115px;
+    bottom: 5px;
+    left: 110px;
     font-size: 25px;
     animation: ballMove 3s linear infinite;
 }
 
-.playing-blocks {
-    position: absolute;
-    bottom: 5px;
-    left: 190px;
-    font-size: 28px;
-    animation: blockMove 2s ease-in-out infinite alternate;
-}
-
-.playing-heart {
+.heart {
     position: absolute;
     top: 5px;
     left: 140px;
     font-size: 22px;
-    animation: heartMove 1.5s ease-in-out infinite;
+    animation: heartMove 1.5s infinite;
+}
+
+.star {
+    position: absolute;
+    top: 10px;
+    right: 100px;
+    animation: starRotate 3s linear infinite;
 }
 
 .play-text {
     color: #d7477a;
-    font-size: 15px !important;
-    margin-top: 10px;
+    margin-top: 12px;
     animation: textGlow 2s infinite alternate;
 }
 
-/* BABY CRAWLING */
+/* ANIMATIONS */
 
 @keyframes babyCrawl {
     0% {
-        transform: translateX(0) translateY(0);
+        transform: translateX(0);
     }
 
     50% {
@@ -167,11 +177,9 @@ nav a:hover i {
     }
 
     100% {
-        transform: translateX(180px) translateY(0);
+        transform: translateX(180px);
     }
 }
-
-/* TEDDY JUMPING */
 
 @keyframes teddyJump {
     from {
@@ -183,47 +191,35 @@ nav a:hover i {
     }
 }
 
-/* BALL ROLLING */
-
 @keyframes ballMove {
     0% {
-        transform: translateX(0) rotate(0);
+        transform: translateX(0) rotate(0deg);
     }
 
     100% {
-        transform: translateX(75px) rotate(360deg);
+        transform: translateX(90px) rotate(360deg);
     }
 }
-
-/* BLOCKS */
-
-@keyframes blockMove {
-    from {
-        transform: rotate(-15deg);
-    }
-
-    to {
-        transform: rotate(15deg);
-    }
-}
-
-/* HEART FLOATING */
 
 @keyframes heartMove {
     0%, 100% {
         transform: translateY(5px);
-        opacity: 0.5;
     }
 
     50% {
         transform: translateY(-15px);
-        opacity: 1;
+    }
+}
+
+@keyframes starRotate {
+    to {
+        transform: rotate(360deg);
     }
 }
 
 @keyframes textGlow {
     from {
-        opacity: 0.6;
+        opacity: 0.5;
     }
 
     to {
@@ -236,16 +232,12 @@ nav a:hover i {
 .hero-image img {
     width: 300px;
     height: 300px;
-    object-fit: cover;
     border-radius: 50%;
+    object-fit: cover;
     animation: imageFloat 3s ease-in-out infinite;
 }
 
 @keyframes imageFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
     50% {
         transform: translateY(-15px);
     }
@@ -264,6 +256,10 @@ nav a:hover i {
     margin-bottom: 35px;
 }
 
+.products h2 i {
+    color: #e75480;
+}
+
 .product-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -276,11 +272,10 @@ nav a:hover i {
     border-radius: 18px;
     box-shadow: 0 4px 15px #eacbd5;
     transition: 0.4s;
-    animation: cardAppear 1s ease both;
 }
 
 .card:hover {
-    transform: translateY(-12px) scale(1.04);
+    transform: translateY(-12px);
     box-shadow: 0 10px 25px #dca9bd;
 }
 
@@ -293,7 +288,7 @@ nav a:hover i {
 }
 
 .card:hover img {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
 .card h3 {
@@ -312,22 +307,30 @@ nav a:hover i {
     padding: 10px 22px;
     border-radius: 20px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .card button:hover {
     background: #a83261;
 }
 
-@keyframes cardAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
+/* ABOUT */
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.about {
+    background: #ffe1eb;
+    text-align: center;
+    padding: 55px 10%;
+}
+
+.about h2 {
+    color: #a83261;
+    margin-bottom: 20px;
+}
+
+.about p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #702443;
 }
 
 /* FOOTER */
@@ -340,17 +343,33 @@ footer {
     line-height: 2;
 }
 
-/* MOBILE RESPONSIVE */
+.social {
+    margin: 15px;
+}
+
+.social i {
+    font-size: 25px;
+    margin: 10px;
+    color: #a83261;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social i:hover {
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
     header {
         flex-direction: column;
-        gap: 15px;
     }
 
-    nav a {
-        margin: 5px;
+    nav {
+        justify-content: center;
     }
 
     .hero {
@@ -388,4 +407,4 @@ footer {
         width: 230px;
         height: 230px;
     }
-
+}
