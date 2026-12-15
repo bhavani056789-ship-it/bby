@@ -1,0 +1,131 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff9f5;
+    color: #444;
+}
+
+header {
+    background: #f8dce5;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #b75d7c;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #fce9ef;
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #b75d7c;
+}
+
+.hero p {
+    margin: 20px;
+    font-size: 18px;
+}
+
+.btn, button {
+    background: #d77d9b;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 20px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #b75d7c;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #e8d9df;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin: 15px;
+}
+
+.card p {
+    margin: 10px;
+    font-weight: bold;
+}
+
+.card button {
+    margin: 10px;
+}
+
+button:hover, .btn:hover {
+    background: #a94f70;
+}
+
+#contact {
+    background: #fce9ef;
+}
+
+footer {
+    background: #b75d7c;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+}
